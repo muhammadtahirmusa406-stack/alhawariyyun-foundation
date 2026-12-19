@@ -101,9 +101,9 @@ export interface ImpactMetric {
 }
 
 export const IMPACT_METRICS: ImpactMetric[] = [
-  { label: 'People supported', value: '—' },
-  { label: 'Community programs', value: '—' },
-  { label: 'Volunteers', value: '—' },
+  { label: 'Established', value: String(FOUNDATION_INFO.foundedYear) },
+  { label: 'Core programs', value: String(FOUNDATION_PROGRAMS.length) },
+  { label: 'Daura training', value: 'Monthly' },
 ];
 
 export interface GalleryImage {

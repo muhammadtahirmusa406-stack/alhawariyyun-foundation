@@ -33,7 +33,7 @@ export default function Programs() {
         </div>
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {programs.map((program) => (
-            <article className="rounded-2xl border border-slate-200 bg-white p-6" key={program.id}>
+            <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:border-emerald-200 hover:shadow-md" key={program.id}>
               <p className="text-sm font-semibold text-foundation-accent">{program.category}</p>
               <h3 className="mt-2 text-xl font-semibold text-slate-900">{program.title}</h3>
               <p className="mt-3 leading-7 text-slate-600">{program.description}</p>

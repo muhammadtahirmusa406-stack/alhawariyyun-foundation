@@ -1,4 +1,4 @@
-import { FOUNDATION_CONTACT, FOUNDATION_INFO } from '@/lib/constants';
+import { FOUNDATION_CONTACT, FOUNDATION_INFO, GALLERY_IMAGES } from '@/lib/constants';
 
 export default function Footer() {
   return (
@@ -14,7 +14,9 @@ export default function Footer() {
           <a className="hover:text-foundation-primary" href="#programs">Programs</a>
           <a className="hover:text-foundation-primary" href="#donate">Donate</a>
           <a className="hover:text-foundation-primary" href="#volunteer">Volunteer</a>
-          <a className="hover:text-foundation-primary" href="#gallery">Gallery</a>
+          {GALLERY_IMAGES.length > 0 && (
+            <a className="hover:text-foundation-primary" href="#gallery">Gallery</a>
+          )}
           <a className="hover:text-foundation-primary" href="#contact">Contact</a>
         </nav>
         <div className="md:text-right">

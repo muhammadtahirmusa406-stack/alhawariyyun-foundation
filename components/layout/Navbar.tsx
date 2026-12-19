@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { FOUNDATION_INFO } from '@/lib/constants';
+import { FOUNDATION_INFO, GALLERY_IMAGES } from '@/lib/constants';
 
 export default function Navbar() {
   return (
@@ -29,7 +29,9 @@ export default function Navbar() {
           <a className="transition hover:text-foundation-primary" href="#about">About</a>
           <a className="transition hover:text-foundation-primary" href="#programs">Programs</a>
           <a className="transition hover:text-foundation-primary" href="#volunteer">Volunteer</a>
-          <a className="transition hover:text-foundation-primary" href="#gallery">Gallery</a>
+          {GALLERY_IMAGES.length > 0 && (
+            <a className="transition hover:text-foundation-primary" href="#gallery">Gallery</a>
+          )}
           <a className="transition hover:text-foundation-primary" href="#contact">Contact</a>
           <a
             className="rounded-full bg-foundation-accent px-4 py-2 font-semibold text-white transition hover:opacity-90"

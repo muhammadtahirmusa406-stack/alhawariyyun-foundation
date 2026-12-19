@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
+import { FOUNDATION_CONTACT } from '@/lib/constants';
 import { volunteerSchema } from '@/lib/validation';
 
 export interface VolunteerSubmission {
@@ -21,6 +22,44 @@ export default function VolunteerForm({ onSubmit }: VolunteerFormProps) {
   const [isError, setIsError] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
+
+  if (!onSubmit) {
+    return (
+      <section aria-labelledby="volunteer-title" className="mx-auto max-w-5xl px-6 py-16" id="volunteer">
+        <div className="rounded-2xl border border-emerald-100 bg-emerald-50/70 p-8 sm:p-10">
+          <p className="text-sm font-semibold uppercase tracking-widest text-foundation-primary">
+            Get involved
+          </p>
+          <h2 className="mt-2 text-3xl font-bold text-slate-900" id="volunteer-title">
+            Volunteer with us
+          </h2>
+          <p className="mt-4 max-w-2xl leading-7 text-slate-600">
+            Join our monthly Daura training sessions and support orphan welfare, community
+            enlightenment, and rural outreach missions across Dutse and Jigawa State.
+          </p>
+          <div className="mt-6 flex flex-wrap items-center gap-4">
+            <a
+              className="inline-flex rounded-full bg-foundation-primary px-6 py-3 text-sm font-semibold text-white transition hover:opacity-90"
+              href={`tel:${FOUNDATION_CONTACT.phoneHref}`}
+            >
+              Call {FOUNDATION_CONTACT.phone}
+            </a>
+            {FOUNDATION_CONTACT.email && (
+              <a
+                className="inline-flex rounded-full border border-foundation-primary px-6 py-3 text-sm font-semibold text-foundation-primary transition hover:bg-white"
+                href={`mailto:${FOUNDATION_CONTACT.email}`}
+              >
+                Email us
+              </a>
+            )}
+            <span className="text-sm text-slate-600">
+              Contact: <strong className="text-slate-900">{FOUNDATION_CONTACT.secretary}</strong>
+            </span>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -52,11 +91,6 @@ export default function VolunteerForm({ onSubmit }: VolunteerFormProps) {
       return;
     }
 
-    if (!onSubmit) {
-      setMessage('Volunteer submissions are not connected yet.');
-      return;
-    }
-
     const submission: VolunteerSubmission = {
       name: parsed.data.name,
       email: parsed.data.email,
@@ -66,7 +100,7 @@ export default function VolunteerForm({ onSubmit }: VolunteerFormProps) {
 
     setIsSubmitting(true);
     try {
-      await onSubmit(submission);
+      await onSubmit!(submission);
       form.reset();
       setMessage('Thank you. Your volunteer interest has been submitted.');
     } catch {

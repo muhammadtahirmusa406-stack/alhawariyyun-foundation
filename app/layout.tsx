@@ -4,7 +4,6 @@ import Footer from "@/components/layout/Footer";
 import {
   FOUNDATION_CONTACT,
   FOUNDATION_INFO,
-  FOUNDATION_LEADERSHIP,
 } from "@/lib/constants";
 import { getSiteUrl } from "@/lib/site";
 import "./globals.css";
@@ -37,11 +36,6 @@ const organizationJsonLd = {
     ...(FOUNDATION_CONTACT.email ? { email: FOUNDATION_CONTACT.email } : {}),
     areaServed: "NG",
     availableLanguage: ["en", "ha"],
-  },
-  founder: {
-    "@type": "Person",
-    name: FOUNDATION_LEADERSHIP.patronName,
-    jobTitle: FOUNDATION_LEADERSHIP.patronRole,
   },
 };
 

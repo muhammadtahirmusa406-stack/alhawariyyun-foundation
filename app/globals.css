@@ -1,7 +1,5 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 @theme {
   --color-brand-green: #0f6b3e;
   --color-brand-orange: #ea580c;
@@ -18,27 +16,6 @@
   --foundation-accent: #ea580c;
   --background: #f8fafc;
   --foreground: #0f172a;
-  --card: #ffffff;
-  --border: #e2e8f0;
-  --primary: #0f172a;
-  --primary-hover: #1e293b;
-  --accent: #0f6b3e;
-  --accent-hover: #0a522f;
-  --muted: #64748b;
-
-  --success: #16a34a;
-  --success-bg: #dcfce7;
-  --success-text: #14532d;
-  --success-border: #86efac;
-
-  --danger: #dc2626;
-  --danger-bg: #fee2e2;
-  --danger-text: #7f1d1d;
-  --danger-border: #fca5a5;
-
-  --warning-bg: #fef3c7;
-  --warning-text: #92400e;
-  --warning-border: #fde047;
 }
 
 @theme inline {
@@ -56,11 +33,12 @@ html {
   }
 }
 
-html, body {
-  background-color: #f8fafc;
-  color: #0f172a;
+html,
+body {
+  background-color: var(--background);
+  color: var(--foreground);
   color-scheme: light;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   min-height: 100vh;
   margin: 0;
   padding: 0;
@@ -70,18 +48,22 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Global Form Defaults */
-input, select, textarea {
+input,
+select,
+textarea {
   font-size: 0.95rem;
 }
 
-input:focus-visible, select:focus-visible, textarea:focus-visible {
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
   outline: none;
   border-color: var(--foundation-primary);
   box-shadow: 0 0 0 3px rgba(15, 107, 62, 0.18);
 }
 
-a:focus-visible, button:focus-visible {
+a:focus-visible,
+button:focus-visible {
   outline: 2px solid var(--foundation-primary);
   outline-offset: 2px;
 }
@@ -91,15 +73,9 @@ button {
 }
 
 @media screen and (max-width: 768px) {
-  input, select, textarea {
+  input,
+  select,
+  textarea {
     font-size: 16px;
   }
-}
-
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
 }
