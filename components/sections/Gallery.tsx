@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { GALLERY_IMAGES, type GalleryImage } from '@/lib/constants';
 
 export interface GalleryProps {
@@ -9,14 +9,26 @@ export interface GalleryProps {
 
 export default function Gallery({ images = GALLERY_IMAGES }: GalleryProps) {
   const [selectedImage, setSelectedImage] = useState<GalleryImage | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     if (!selectedImage) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeButtonRef.current?.focus();
+
     function closeOnEscape(event: KeyboardEvent) {
       if (event.key === 'Escape') setSelectedImage(null);
     }
+
     window.addEventListener('keydown', closeOnEscape);
-    return () => window.removeEventListener('keydown', closeOnEscape);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', closeOnEscape);
+      lastTriggerRef.current?.focus();
+    };
   }, [selectedImage]);
 
   return (
@@ -30,7 +42,10 @@ export default function Gallery({ images = GALLERY_IMAGES }: GalleryProps) {
                 aria-label={`View image: ${image.alt}`}
                 className="overflow-hidden rounded-xl"
                 key={image.src}
-                onClick={() => setSelectedImage(image)}
+                onClick={(event) => {
+                  lastTriggerRef.current = event.currentTarget;
+                  setSelectedImage(image);
+                }}
                 type="button"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -48,16 +63,13 @@ export default function Gallery({ images = GALLERY_IMAGES }: GalleryProps) {
           aria-modal="true"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-6"
           onClick={() => setSelectedImage(null)}
-          onKeyDown={(event) => {
-            if (event.key === 'Escape') setSelectedImage(null);
-          }}
           role="dialog"
-          tabIndex={-1}
         >
           <button
             aria-label="Close image"
             className="absolute right-5 top-5 rounded-full bg-white px-4 py-2 font-semibold text-slate-900"
             onClick={() => setSelectedImage(null)}
+            ref={closeButtonRef}
             type="button"
           >
             Close

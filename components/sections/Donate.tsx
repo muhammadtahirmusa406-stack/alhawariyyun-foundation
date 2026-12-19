@@ -39,7 +39,7 @@ export default function Donate() {
           <p className="mt-4 leading-7 text-slate-600">
             Choose a suggested amount. Online payment processing will be connected here in a future step.
           </p>
-          <div aria-label="Donation currency" className="mt-6 flex gap-2">
+          <div aria-label="Donation currency" className="mt-6 flex gap-2" role="group">
             {(['NGN', 'USD'] as const).map((option) => (
               <button
                 aria-pressed={currency === option}
@@ -52,7 +52,7 @@ export default function Donate() {
               </button>
             ))}
           </div>
-          <div className="mt-4 flex flex-wrap gap-3">
+          <div aria-label="Suggested donation amounts" className="mt-4 flex flex-wrap gap-3" role="group">
             {amounts.map((amount) => (
               <button
                 aria-pressed={selectedAmount === amount}

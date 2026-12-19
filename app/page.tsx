@@ -9,7 +9,7 @@ import VolunteerForm from "@/components/sections/VolunteerForm";
 
 export default function HomePage() {
   return (
-    <main>
+    <main className="outline-none" id="main-content" tabIndex={-1}>
       <Hero />
       <About />
       <ImpactStats />

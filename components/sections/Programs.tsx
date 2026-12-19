@@ -18,7 +18,7 @@ export default function Programs() {
       <div className="mx-auto max-w-7xl">
         <p className="text-sm font-semibold uppercase tracking-widest text-foundation-primary">What we do</p>
         <h2 className="mt-2 text-3xl font-bold text-slate-900" id="programs-title">Our Programs</h2>
-        <div aria-label="Filter programs by category" className="mt-6 flex flex-wrap gap-2">
+        <div aria-label="Filter programs by category" className="mt-6 flex flex-wrap gap-2" role="group">
           {(['All', ...PROGRAM_CATEGORIES] as const).map((category) => (
             <button
               aria-pressed={activeCategory === category}

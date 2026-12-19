@@ -13,7 +13,7 @@ export default function Hero({
     <section className="bg-foundation-primary px-6 py-20 text-center text-white sm:py-28">
       <div className="mx-auto max-w-3xl">
         <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-orange-200">
-          Community · Compassion · Service
+          Established 2023 · Dutse, Jigawa State
         </p>
         <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">{title}</h1>
         <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-white/85">{description}</p>

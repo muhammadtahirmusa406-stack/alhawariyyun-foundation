@@ -1,14 +1,29 @@
 export const FOUNDATION_INFO = {
-  name: 'Alhawariyyun Foundation',
-  tagline: 'Serving our community with compassion and purpose.',
+  name: 'Al-Hawariyyun Dutse Islamic Foundation',
+  shortName: 'Al-Hawariyyun Foundation',
+  foundedYear: 2023,
+  foundedAt: 'Masallacin Juma’a, Takur Site, Dutse',
+  tagline:
+    'Compassionate community service, orphan welfare, and authentic Islamic enlightenment.',
   mission:
-    'Supporting people and communities through education, relief, healthcare, and service.',
+    'Founded in 2023 at Masallacin Juma’a in Takur Site, Dutse, the Al-Hawariyyun Dutse Islamic Foundation is dedicated to compassionate community service, orphan welfare, and authentic Islamic enlightenment. We work to uplift youth, parents, and underserved rural communities across Dutse and Jigawa State through structured education, regular preaching gatherings with respected scholars, annual Ramadan lecture series, and monthly Daura training sessions that prepare our outreach teams for impactful village missions.',
 } as const;
 
 export const FOUNDATION_CONTACT = {
   email: '',
-  phone: '',
-  address: '',
+  phone: '09116405923',
+  phoneHref: '+2349116405923',
+  address: 'Takur Site, Dutse, Jigawa State, Nigeria',
+  secretary: 'Muhammad Tahir Musa',
+} as const;
+
+export const FOUNDATION_LEADERSHIP = {
+  patronTitle: 'Uban Ƙungiya',
+  patronName: 'Hon. Engr. Gambo Shuaibu Mallam',
+  patronHonorific: 'Sarkin Shanun Dutse',
+  patronRole: 'Honourable Commissioner for Works and Transport, Jigawa State',
+  secretaryName: FOUNDATION_CONTACT.secretary,
+  secretaryRole: 'Secretary & Primary Contact',
 } as const;
 
 export const FOUNDATION_BANK_DETAILS = {
@@ -21,7 +36,6 @@ export const FOUNDATION_BANK_DETAILS = {
 export const PROGRAM_CATEGORIES = [
   'Education',
   'Relief',
-  'Healthcare',
   'Community',
   'Dawah',
   'Youth',
@@ -38,40 +52,46 @@ export interface FoundationProgram {
 
 export const FOUNDATION_PROGRAMS: FoundationProgram[] = [
   {
-    id: 'education',
-    title: 'Education',
-    category: 'Education',
-    description: 'Learning opportunities and educational support for our community.',
-  },
-  {
-    id: 'relief',
-    title: 'Relief',
+    id: 'orphan-care',
+    title: 'Orphan Care & Welfare',
     category: 'Relief',
-    description: 'Practical assistance for people facing hardship and emergencies.',
+    description:
+      'Ongoing humanitarian and welfare support for orphans across Dutse and surrounding areas.',
   },
   {
-    id: 'healthcare',
-    title: 'Healthcare',
-    category: 'Healthcare',
-    description: 'Community health initiatives and access to essential care.',
-  },
-  {
-    id: 'community',
-    title: 'Community',
-    category: 'Community',
-    description: 'Programs that strengthen connection, wellbeing, and local support.',
-  },
-  {
-    id: 'dawah',
-    title: 'Dawah',
+    id: 'islamic-enlightenment',
+    title: 'Islamic Enlightenment & Da’wah',
     category: 'Dawah',
-    description: 'Resources and activities that support learning and spiritual growth.',
+    description:
+      'Regular public lectures and educational gatherings featuring renowned scholars for youth, men, and women.',
   },
   {
-    id: 'youth',
-    title: 'Youth',
+    id: 'rural-village-outreach',
+    title: 'Rural Village Outreach',
+    category: 'Community',
+    description:
+      'Dedicated missions taking Islamic education and community guidance into rural villages.',
+  },
+  {
+    id: 'monthly-daura',
+    title: 'Monthly Daura Training',
+    category: 'Education',
+    description:
+      'Specialized monthly preparatory training equipping outreach volunteers before rural deployments.',
+  },
+  {
+    id: 'ramadan-lectures',
+    title: 'Annual Ramadan Lecture Series',
+    category: 'Dawah',
+    description:
+      'Intensive knowledge and spiritual enrichment lectures held throughout the blessed month of Ramadan.',
+  },
+  {
+    id: 'youth-family',
+    title: 'Youth & Family Empowerment',
     category: 'Youth',
-    description: 'Positive opportunities, mentoring, and development for young people.',
+    description:
+      'Guidance and educational programs tailored specifically for young people and parents.',
   },
 ];
 

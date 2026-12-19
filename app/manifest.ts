@@ -2,9 +2,9 @@ import type { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Alhawariyyun Foundation',
-    short_name: 'Alhawariyyun',
-    description: 'Supporting education, relief, healthcare, community, dawah, and youth.',
+    name: 'Al-Hawariyyun Dutse Islamic Foundation',
+    short_name: 'Al-Hawariyyun',
+    description: 'Compassionate community service, orphan welfare, Islamic enlightenment, and rural outreach in Dutse and Jigawa State.',
     start_url: '/',
     display: 'standalone',
     orientation: 'portrait',

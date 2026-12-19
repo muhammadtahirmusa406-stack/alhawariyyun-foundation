@@ -1,4 +1,4 @@
-# Alhawariyyun Foundation
+# Al-Hawariyyun Dutse Islamic Foundation
 
 Standalone Next.js App Router project using TypeScript, Tailwind CSS v4, and Zod. The Foundation site lives in this folder independently from the tailoring application.
 
