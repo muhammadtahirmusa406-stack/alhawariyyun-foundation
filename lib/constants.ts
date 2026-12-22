@@ -1,4 +1,4 @@
-export const FOUNDATION_INFO = {
+﻿export const FOUNDATION_INFO = {
   name: 'Al-Hawariyyun Dutse Islamic Foundation',
   shortName: 'Al-Hawariyyun Foundation',
   foundedYear: 2023,
@@ -10,10 +10,10 @@ export const FOUNDATION_INFO = {
 } as const;
 
 export const FOUNDATION_CONTACT = {
-  email: '',
-  phone: '09116405923',
+  email: 'alhawariyyunfoundation8@gmail.com',
+  phone: '08164941698, 09116405923',
   phoneHref: '+2349116405923',
-  address: 'Takur Site, Dutse, Jigawa State, Nigeria',
+  address: "Takur Site Juma'at Mosque, Dutse, Jigawa State, Nigeria",
   secretary: 'Muhammad Tahir Musa',
 } as const;
 
